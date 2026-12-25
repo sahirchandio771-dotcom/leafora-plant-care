@@ -47,3 +47,16 @@ jobs:
           name: Leafora-Plant-Care-IPA
           path: build/ios/ipa/Leafora-Plant-Care.ipa
           if-no-files-found: error
+
+      - name: Publish direct IPA download release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view leafora >/dev/null 2>&1; then
+            gh release upload leafora build/ios/ipa/Leafora-Plant-Care.ipa --clobber
+          else
+            gh release create leafora build/ios/ipa/Leafora-Plant-Care.ipa \
+              --title "Leafora" \
+              --notes "Leafora Plant Care iPhone IPA" \
+              --latest
+          fi
